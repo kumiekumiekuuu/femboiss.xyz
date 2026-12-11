@@ -3,58 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Kumie bot</title>
-<meta name="description" content="Privacy policy for Kumie (Kumie#5750), the custom moderation, onboarding and community bot for Femboy Order.">
+<title>Privacy Policy · Femboy Order</title>
+<meta name="description" content="How the Kumie and Saphhime bots handle your data in Femboy Order, in plain words.">
 <link rel="canonical" href="https://femboiss.xyz/privacy">
 <meta name="theme-color" content="#f4b9d1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f4b9d1'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
 <style>
-  :root { --pink-deep:#d96ba0; --ink:#33222b; --muted:#7a5c6b; --bg:#fff7fa; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; }
-  .wrap { max-width:720px; margin:0 auto; padding:48px 20px 64px; }
-  h1 { font-size:32px; margin:0 0 8px; }
-  h2 { font-size:20px; margin:32px 0 10px; }
-  .meta { color:var(--muted); margin-bottom:8px; }
-  a { color:var(--pink-deep); }
-  footer { margin-top:48px; padding-top:18px; border-top:1px solid #f6dce8; color:var(--muted); font-size:14px; }
+  :root{
+    --pink:#f4b9d1; --pink-deep:#d96ba0; --rose:#b84a7d;
+    --ink:#3a2430; --muted:#8a6577; --card:rgba(255,255,255,.72);
+    --line:rgba(217,107,160,.18);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); line-height:1.7;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -5%, #ffd9e8 0%, transparent 60%),
+      radial-gradient(800px 480px at 95% 10%, #ffe9f2 0%, transparent 55%),
+      linear-gradient(180deg,#fff7fa 0%,#fff0f6 55%,#ffe6f0 100%);
+    min-height:100vh;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:56px 20px 72px}
+  .badge{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:rgba(255,255,255,.75);border:1px solid var(--line);
+    color:var(--rose);font-size:13px;font-weight:600;letter-spacing:.04em;
+  }
+  h1{
+    font-size:42px;line-height:1.15;margin:18px 0 10px;letter-spacing:-.01em;
+    background:linear-gradient(92deg,#b84a7d,#d96ba0 55%,#f09ac0);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{font-size:18px;color:#5c3d4c;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:14px;margin:14px 0 30px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:26px 28px;margin:18px 0;
+    box-shadow:0 10px 30px rgba(184,74,125,.08);
+    backdrop-filter:blur(6px);
+  }
+  h2{font-size:21px;margin:0 0 12px;color:#4a2a3a}
+  p{margin:0 0 12px}
+  p:last-child{margin-bottom:0}
+  ul{margin:0;padding-left:20px}
+  li{margin:7px 0}
+  li::marker{color:var(--pink-deep)}
+  a{color:var(--rose);font-weight:600;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .promise{
+    border-left:4px solid var(--pink);padding:4px 0 4px 16px;
+    font-size:17px;color:#4a2a3a;
+  }
+  footer{
+    margin-top:40px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:14px;text-align:center;
+  }
+  @media (max-width:560px){h1{font-size:34px}.card{padding:22px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Privacy Policy for Kumie</h1>
-  <p class="meta"><strong>Effective date:</strong> December 11, 2026<br>
-  <strong>Operator:</strong> Kumie, owner of the Femboy Order Discord community.<br>
-  <strong>Contact:</strong> <a href="mailto:femboyorder@gmail.com">femboyorder@gmail.com</a><br>
-  <strong>Bot:</strong> Kumie (Kumie#5750), a custom bot for Femboy Order and the owner's smaller test and sister servers.</p>
+  <span class="badge">Femboy Order</span>
+  <h1>Privacy Policy</h1>
+  <p class="lede">Hi, I am Kumie. I run Femboy Order and I built the bots that help look after it. This page explains, in plain words, what those bots remember about you and what they never do.</p>
+  <p class="meta">Last updated December 11, 2026 · Questions or deletion requests: <a href="mailto:femboyorder@gmail.com">femboyorder@gmail.com</a></p>
 
-  <h2>What the bot does</h2>
-  <p>Kumie provides moderation, onboarding, and community features for the servers it is installed in: new-member screening and a guided setup flow, moderation (image/text screening, member locks, quarantine and appeals), retention analytics, quests and a gold economy, booster perks (custom roles and personal voice channels), voice-channel access gating, and an AI assistant (kumie.exe) that answers member questions from a curated knowledge base about the server.</p>
+  <div class="card">
+    <p class="promise">The short version: the bots only keep what they need to work. Nothing is sold. Nothing is shared for advertising. Nobody gets surprise DMs from us.</p>
+  </div>
 
-  <h2>Data we collect and store</h2>
-  <ul>
-    <li><strong>Identifiers:</strong> Discord user IDs, server IDs, and channel IDs, so records can be attributed to the right member and server.</li>
-    <li><strong>Join/leave and tenure:</strong> join and leave timestamps, and whether a leaver ever sent a message, for retention analytics.</li>
-    <li><strong>Onboarding and setup progress:</strong> setup-wizard steps completed, tag, colour and icon role choices.</li>
-    <li><strong>Activity counts:</strong> message counts (not full message text) for quests, achievements, and the 50-message path that unlocks full voice access.</li>
-    <li><strong>Gold and quest balances, booster records, member-lock and strike records, voice-approval records, and appeal records.</strong></li>
-    <li><strong>Message content, only where a feature needs it:</strong> flagged messages and screening results kept for staff appeals, and the AI assistant's short conversation context while it answers.</li>
-    <li><strong>Presence:</strong> read live to count visible-online members for the peak-online tracker. Presence data is not stored long-term; it is aggregated into daily counts.</li>
-  </ul>
+  <div class="card">
+    <h2>The bots this covers</h2>
+    <p><strong>Kumie</strong> is our main bot. She welcomes new members, helps with setup, keeps the server safe, runs quests and events, and answers questions when you talk to her.</p>
+    <p><strong>Saphhime</strong> is our little GIF bot. She sends yuri GIFs when you ask and keeps a library that staff approve by hand.</p>
+  </div>
 
-  <h2>How data is used</h2>
-  <p>Only to run the bot's features in the servers it serves. Data is never sold and never used to DM members unsolicited.</p>
+  <div class="card">
+    <h2>What Kumie remembers</h2>
+    <ul>
+      <li>Your Discord user ID, and the server and channel IDs where things happen, so the bot knows whose record is whose.</li>
+      <li>When you joined and if you leave, so we can understand how the community is growing.</li>
+      <li>Your setup choices, like your colour, tag and icon roles.</li>
+      <li>How many messages you have sent. Counts only, not the words, and only so quests, achievements and voice access can work.</li>
+      <li>Your gold, quest progress, booster perks and voice approvals.</li>
+      <li>Moderation records, like warnings, strikes, locks and appeals, so staff can look back at a decision and be fair about it.</li>
+      <li>A message that got flagged by our safety filters, kept so staff can review it if you appeal.</li>
+    </ul>
+    <p>When you chat with Kumie, she keeps a short bit of the conversation in mind while she answers, the same way a person would. She does not build a profile of you from it.</p>
+    <p>She also glances at who is online to count our busiest moments. That is a headcount, not a record about you, and it is never stored against your name.</p>
+  </div>
 
-  <h2>Service providers</h2>
-  <p>When a member uses the AI assistant (kumie.exe), their question and the server facts needed to answer it are sent to the bot's AI providers (Google Gemini, then Groq as fallback) for processing, and the reply is returned. Those providers process the query under their own terms; the bot does not send them member data beyond what is needed to answer.</p>
+  <div class="card">
+    <h2>What Saphhime remembers</h2>
+    <p>Almost nothing. Saphhime keeps her GIF library, GIFs waiting for staff approval, and simple counts of how often each command gets used. She never stores the words in your messages. When she looks at a message at all, it is only to check whether it starts with her command prefix, and then it is gone.</p>
+  </div>
 
-  <h2>Data retention</h2>
-  <p>Moderation and appeal records are kept so staff can review past decisions. Activity data is aggregated into daily totals. Members can ask the server owner to review or delete their stored records.</p>
+  <div class="card">
+    <h2>When a question leaves Discord</h2>
+    <p>When you ask Kumie a question, your words go to the AI service that writes her reply, currently Google Gemini with Groq as a backup. Image requests go to Cloudflare. They receive only what is needed to answer you, they handle it under their own privacy terms, and we never send them anything about you beyond the question itself.</p>
+  </div>
 
-  <h2>Your choices</h2>
-  <p>Using the bot's features in a server is voluntary. Leaving the server stops new data from being collected about you in that server. Contact the operator at the email above with questions or deletion requests.</p>
+  <div class="card">
+    <h2>How long things are kept</h2>
+    <p>Community records like gold, quests and join history stay while the server is alive, because the whole point is that your progress is still there when you come back. Moderation records stay so past decisions can be reviewed honestly. If you leave the server, the bots stop collecting anything new about you there.</p>
+  </div>
 
-  <footer><a href="/">Femboy Order</a> · <a href="/terms">Terms of Service</a></footer>
+  <div class="card">
+    <h2>Your say in this</h2>
+    <p>You can ask what we hold about you, ask for a copy, or ask us to delete it. Email <a href="mailto:femboyorder@gmail.com">femboyorder@gmail.com</a> or talk to staff in the server and we will sort it out with you. Using the bots is always your choice, and plenty of the server works fine if you never touch them.</p>
+  </div>
+
+  <div class="card">
+    <h2>If this page changes</h2>
+    <p>If we ever change how the bots handle data in a way that matters, this page gets updated and the date at the top changes with it. No quiet edits.</p>
+  </div>
+
+  <footer>
+    <a href="/">Femboy Order</a> · <a href="/terms">Terms of Service</a><br>
+    Made with care by Kumie and the Femboy Order team.
+  </footer>
 </div>
 </body>
 </html>
