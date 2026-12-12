@@ -1,5 +1,5 @@
-const CACHE = "fo-app-v3";
-const SHELL = ["./", "./index.html", "./app.js", "./config.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE = "fo-app-v4";
+const SHELL = ["./", "./index.html", "./app.js", "./config.js", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./badge-96.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -40,12 +40,17 @@ self.addEventListener("push", (e) => {
   try { if (e.data) data = Object.assign(data, e.data.json()); } catch (_) {
     try { data.body = e.data.text(); } catch (_) {}
   }
-  e.waitUntil(self.registration.showNotification(data.title, {
+  const opts = {
     body: data.body,
-    icon: "icon-192.png",
-    badge: "icon-192.png",
+    // icon = large bow thumbnail; badge = small monochrome silhouette.
+    // Badge must be transparent/monochrome: Android renders only its
+    // alpha mask, so the opaque full-color icon showed as a solid square.
+    icon: data.icon || "https://femboiss.xyz/app/icon-192.png",
+    badge: data.badge || "https://femboiss.xyz/app/badge-96.png",
     data: { url: data.url || "./" }
-  }));
+  };
+  if (data.image) opts.image = data.image;
+  e.waitUntil(self.registration.showNotification(data.title, opts));
 });
 
 self.addEventListener("notificationclick", (e) => {

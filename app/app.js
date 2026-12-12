@@ -136,8 +136,8 @@ $("#testBtn").addEventListener("click", async () => {
   if (!registration) registration = await navigator.serviceWorker.ready;
   await registration.showNotification("femboy order :3", {
     body: "test notif works. imagine this is a bump reminder",
-    icon: "icon-192.png",
-    badge: "icon-192.png",
+    icon: "https://femboiss.xyz/app/icon-192.png",
+    badge: "https://femboiss.xyz/app/badge-96.png",
     data: { url: "./" }
   });
   refreshStatus("test sent, check your notifications :3");
