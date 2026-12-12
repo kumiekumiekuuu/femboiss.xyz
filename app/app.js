@@ -16,14 +16,37 @@ function isStandalone() {
 }
 function isIOS() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
 
+let subState = localStorage.getItem("fo_subscribed") === "1" ? "subscribed" : "unknown";
+let subError = "";
+
+function renderSubState() {
+  const btn = $("#enableBtn");
+  const confirm = $("#subConfirm");
+  if (subState === "subscribed") {
+    btn.textContent = "notifications on :3";
+    if (confirm) confirm.textContent = "you are subscribed to server push :3 tap the button again anytime to resync";
+  } else if (subState === "working") {
+    btn.textContent = "subscribing...";
+    if (confirm) confirm.textContent = "one sec, registering this phone...";
+  } else if (subState === "error") {
+    btn.textContent = "enable notifications (tap to retry)";
+    if (confirm) confirm.textContent = "subscribe failed: " + subError;
+  } else {
+    btn.textContent = "enable notifications";
+    if (confirm) confirm.textContent = "";
+  }
+}
+
 function refreshStatus(extra) {
   const perm = "Notification" in window ? Notification.permission : "unsupported";
   const lines = [
     "running " + (isStandalone() ? "installed :3" : "in browser"),
     "notifications: " + perm
   ];
+  if (subState === "subscribed") lines.push("subscribed to server push :3");
   if (extra) lines.push(extra);
   statusEl.textContent = lines.join(" · ");
+  renderSubState();
 }
 
 async function init() {
@@ -32,13 +55,33 @@ async function init() {
     box.checked = !!cats[box.dataset.cat];
     box.addEventListener("change", () => {
       const c = loadCats(); c[box.dataset.cat] = box.checked; saveCats(c);
-      syncSubscription();
+      if ("Notification" in window && Notification.permission === "granted") syncSubscription();
     });
   });
 
   if ("serviceWorker" in navigator) {
-    try { registration = await navigator.serviceWorker.register("sw.js"); }
-    catch (e) { refreshStatus("service worker failed: " + e.message); }
+    // When a new service worker takes control, reload once so this session
+    // runs the fresh app.js/config.js instead of the stale cached pair.
+    let reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (reloading || sessionStorage.getItem("fo_sw_reloaded")) return;
+      reloading = true;
+      sessionStorage.setItem("fo_sw_reloaded", "1");
+      location.reload();
+    });
+    try {
+      registration = await navigator.serviceWorker.register("sw.js");
+      if (registration.waiting) registration.waiting.postMessage({ type: "SKIP_WAITING" });
+      registration.addEventListener("updatefound", () => {
+        const nw = registration.installing;
+        if (nw) nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) {
+            nw.postMessage({ type: "SKIP_WAITING" });
+          }
+        });
+      });
+      await registration.update().catch(() => {});
+    } catch (e) { refreshStatus("service worker failed: " + e.message); }
   }
 
   if (isStandalone()) {
@@ -48,6 +91,11 @@ async function init() {
     $("#installHint").textContent = "on iphone: tap share, then add to home screen. open it from there and notifs unlock (ios 16.4+)";
   }
   refreshStatus();
+  // Permission already granted: register/refresh the server subscription
+  // on open, no tap needed. This also heals stale-config sessions.
+  if ("Notification" in window && Notification.permission === "granted") {
+    syncSubscription();
+  }
 }
 
 window.addEventListener("beforeinstallprompt", (e) => {
@@ -70,9 +118,13 @@ $("#installBtn").addEventListener("click", async () => {
 
 $("#enableBtn").addEventListener("click", async () => {
   if (!("Notification" in window)) { refreshStatus("this browser cannot do notifications TwT"); return; }
-  const perm = await Notification.requestPermission();
-  refreshStatus(perm === "granted" ? "notifs on, welcome to the crew :3" : "notifs " + perm);
-  if (perm === "granted") syncSubscription();
+  // Always attempt subscribe + POST on tap, even if permission was
+  // already granted and even if we think we are subscribed (resync).
+  const perm = Notification.permission === "granted"
+    ? "granted"
+    : await Notification.requestPermission();
+  if (perm !== "granted") { refreshStatus("notifs " + perm); return; }
+  await syncSubscription();
 });
 
 $("#testBtn").addEventListener("click", async () => {
@@ -101,26 +153,49 @@ function urlBase64ToUint8Array(base64) {
 async function syncSubscription() {
   const cfg = window.FO_CONFIG || {};
   if (!cfg.VAPID_PUBLIC_KEY || !cfg.PUSH_BACKEND_URL) {
-    refreshStatus("server push not connected yet, test notif still works");
-    return;
+    subState = "error";
+    subError = "server push not connected in this copy of the app, close and reopen it";
+    refreshStatus(subError);
+    return false;
   }
+  subState = "working"; subError = "";
+  refreshStatus();
   try {
     if (!registration) registration = await navigator.serviceWorker.ready;
+    const wantedKey = urlBase64ToUint8Array(cfg.VAPID_PUBLIC_KEY);
     let sub = await registration.pushManager.getSubscription();
+    if (sub && sub.options && sub.options.applicationServerKey) {
+      const existing = new Uint8Array(sub.options.applicationServerKey);
+      const sameKey = existing.length === wantedKey.length &&
+        existing.every((b, i) => b === wantedKey[i]);
+      if (!sameKey) { await sub.unsubscribe(); sub = null; }
+    }
     if (!sub) {
       sub = await registration.pushManager.subscribe({
         userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(cfg.VAPID_PUBLIC_KEY)
+        applicationServerKey: wantedKey
       });
     }
-    await fetch(cfg.PUSH_BACKEND_URL.replace(/\/$/, "") + "/subscribe", {
+    const res = await fetch(cfg.PUSH_BACKEND_URL.replace(/\/$/, "") + "/subscribe", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ subscription: sub.toJSON(), categories: loadCats() })
     });
-    refreshStatus("subscribed to server push :3");
+    let data = {};
+    try { data = await res.json(); } catch (_) {}
+    if (!res.ok || data.ok !== true) {
+      throw new Error("server said " + res.status + (data.error ? " " + data.error : ""));
+    }
+    subState = "subscribed";
+    localStorage.setItem("fo_subscribed", "1");
+    refreshStatus("welcome to the crew :3");
+    return true;
   } catch (e) {
-    refreshStatus("push subscribe failed: " + e.message);
+    subState = "error";
+    subError = e.message || String(e);
+    localStorage.removeItem("fo_subscribed");
+    refreshStatus("push subscribe failed: " + subError);
+    return false;
   }
 }
 
